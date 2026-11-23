@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MtaaConnect: Chrome (Supabase)",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "chrome",
+      "toolArgs": [
+        "--dart-define=SUPABASE_URL=https://pmkmsomwocrwretejnda.supabase.co",
+        "--dart-define=SUPABASE_PUBLISHABLE_KEY=sb_publishable_UfnZrStzscbaL6ogS8gH_A_4w-Voapk"
+      ]
+    }
+  ]
+}
