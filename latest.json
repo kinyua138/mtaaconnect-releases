@@ -1,0 +1,25 @@
+{
+  "appName": "MtaaConnect",
+  "latestVersion": "1.0.0",
+  "latestBuildNumber": 1,
+  "minimumVersion": "1.0.0",
+  "minimumBuildNumber": 1,
+  "releaseNotes": "Bug fixes and improvements.",
+  "androidApks": {
+    "arm64-v8a": {
+      "url": "https://github.com/kinyua138/mtaaconnect-releases/releases/download/v1.0.0/app-arm64-v8a-release.apk",
+      "sha256": "e6581b4e38da44e5ef3ff9e9c009e2c4334dd8c4a044cf03e73f34e50ac3d2aa",
+      "size": 20514646
+    },
+    "armeabi-v7a": {
+      "url": "https://github.com/kinyua138/mtaaconnect-releases/releases/download/v1.0.0/app-armeabi-v7a-release.apk",
+      "sha256": "a1a4a810176b139b9972f3d3dcfca26f7f1ffdbfade043b6e06e0996d79814d0",
+      "size": 18076212
+    },
+    "x86_64": {
+      "url": "https://github.com/kinyua138/mtaaconnect-releases/releases/download/v1.0.0/app-x86_64-release.apk",
+      "sha256": "ed469f11836b9c486a6f068f31858a1cddd0369d205514aa873eb6801a249db5",
+      "size": 21686873
+    }
+  }
+}

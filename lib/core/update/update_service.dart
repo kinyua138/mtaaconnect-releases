@@ -43,7 +43,7 @@ class UpdateService {
 
   static const String manifestOwner = String.fromEnvironment(
     'MTAA_RELEASE_OWNER',
-    defaultValue: '',
+    defaultValue: 'kinyua138',
   );
   static const String manifestRepo = String.fromEnvironment(
     'MTAA_RELEASE_REPO',
@@ -57,7 +57,7 @@ class UpdateService {
   static String get manifestUrl {
     if (manifestUrlOverride.isNotEmpty) return manifestUrlOverride;
     if (manifestOwner.isEmpty) return '';
-    return 'https://raw.githubusercontent.com/$manifestOwner/$manifestRepo/main/latest.json';
+    return 'https://raw.githubusercontent.com/$manifestOwner/$manifestRepo/master/latest.json';
   }
 
   Future<UpdateCheckResult?> checkForUpdate() async {
