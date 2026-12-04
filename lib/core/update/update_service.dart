@@ -96,14 +96,14 @@ class UpdateService {
 
   Future<ReleaseManifest> fetchManifest() async {
     final separator = manifestUrl.contains('?') ? '&' : '?';
-    final response = await _dio.get<Map<String, dynamic>>(
+    final response = await _dio.get<dynamic>(
       '$manifestUrl${separator}t=${DateTime.now().millisecondsSinceEpoch}',
       options: Options(headers: const {'Cache-Control': 'no-cache'}),
     );
     if (response.data == null) {
       throw const FormatException('Release manifest response was empty.');
     }
-    return ReleaseManifest.fromJson(response.data!);
+    return ReleaseManifest.fromPayload(response.data);
   }
 
   Future<List<String>> _supportedAbis() async {

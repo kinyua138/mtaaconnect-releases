@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class ReleaseManifest {
   const ReleaseManifest({
     required this.appName,
@@ -17,6 +19,19 @@ class ReleaseManifest {
   final String releaseNotes;
   final Map<String, ReleaseApk> androidApks;
 
+  factory ReleaseManifest.fromPayload(Object? payload) {
+    final normalizedPayload = payload is String
+      ? payload.replaceFirst('\uFEFF', '')
+      : payload;
+    final decoded = normalizedPayload is String
+      ? jsonDecode(normalizedPayload)
+      : normalizedPayload;
+    if (decoded is! Map) {
+      throw const FormatException('Release manifest must be a JSON object.');
+    }
+    return ReleaseManifest.fromJson(Map<String, dynamic>.from(decoded));
+  }
+
   factory ReleaseManifest.fromJson(Map<String, dynamic> json) {
     final apkJson = json['androidApks'] as Map<String, dynamic>? ?? const {};
     return ReleaseManifest(
@@ -24,8 +39,7 @@ class ReleaseManifest {
       latestVersion: json['latestVersion'] as String? ?? '0.0.0',
       latestBuildNumber: (json['latestBuildNumber'] as num?)?.toInt() ?? 0,
       minimumVersion: json['minimumVersion'] as String? ?? '0.0.0',
-      minimumBuildNumber:
-          (json['minimumBuildNumber'] as num?)?.toInt() ?? 0,
+      minimumBuildNumber: (json['minimumBuildNumber'] as num?)?.toInt() ?? 0,
       releaseNotes: json['releaseNotes'] as String? ?? '',
       androidApks: apkJson.map(
         (abi, value) => MapEntry(

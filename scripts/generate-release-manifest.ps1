@@ -54,7 +54,12 @@ $manifest = [ordered]@{
 
 $outputFullPath = Join-Path $PWD $OutputPath
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $outputFullPath) | Out-Null
-$manifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $outputFullPath -Encoding UTF8
+$json = $manifest | ConvertTo-Json -Depth 8
+[System.IO.File]::WriteAllText(
+    $outputFullPath,
+    $json,
+    [System.Text.UTF8Encoding]::new($false)
+)
 
 Write-Host "Release manifest written to $outputFullPath" -ForegroundColor Green
 return Get-Item $outputFullPath

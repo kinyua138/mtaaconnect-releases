@@ -34,6 +34,33 @@ void main() {
       expect(manifest.androidApks['arm64-v8a']!.size, 12000000);
     });
 
+    test('parses JSON text returned by GitHub raw content', () {
+      final manifest = ReleaseManifest.fromPayload('''
+        {
+          "latestVersion": "1.1.0",
+          "latestBuildNumber": 2,
+          "androidApks": {
+            "arm64-v8a": {
+              "url": "https://github.com/example/releases/download/v1.1.0/app.apk",
+              "sha256": "${'a' * 64}",
+              "size": 12000000
+            }
+          }
+        }
+      ''');
+
+      expect(manifest.isValid, isTrue);
+      expect(manifest.latestVersion, '1.1.0');
+    });
+
+    test('parses JSON text with a UTF-8 BOM', () {
+      final manifest = ReleaseManifest.fromPayload(
+        '\uFEFF{"latestVersion":"1.1.0","latestBuildNumber":2,"androidApks":{"arm64-v8a":{"url":"https://github.com/example/app.apk","sha256":"${'a' * 64}","size":12000000}}}',
+      );
+
+      expect(manifest.isValid, isTrue);
+    });
+
     test('rejects missing APK metadata', () {
       final manifest = ReleaseManifest.fromJson(const {
         'latestVersion': '1.1.0',
